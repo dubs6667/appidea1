@@ -1,0 +1,892 @@
+import type { Neighborhood } from './types'
+
+// Scores are editorial estimates (0-10) meant for exploratory comparison,
+// not precise statistics. See the in-app disclaimer.
+
+export const NEIGHBORHOODS: Neighborhood[] = [
+  // ---------------- NEW YORK, USA ----------------
+  {
+    id: 'nyc-harlem', name: 'Harlem', city: 'New York', country: 'USA', continent: 'North America',
+    scores: { density: 8, affluence: 4, diversity: 7, walkability: 9, greenery: 5, commercialMix: 5, nightlife: 6, foodScene: 8, artsCulture: 9, historicCharacter: 9, trendiness: 6, safety: 6, touristy: 4 },
+    priceLevel: 2,
+    tags: ['historic Black cultural hub', 'live music & jazz', 'soul food', 'gentrifying', 'brownstones', 'community pride'],
+    knownFor: ['Apollo Theater', 'Jazz clubs', 'Soul food restaurants'],
+    description: 'The historic capital of Black American culture — jazz clubs, soul food, brownstone blocks, and a fast-gentrifying real-estate market.',
+  },
+  {
+    id: 'nyc-williamsburg', name: 'Williamsburg', city: 'New York', country: 'USA', continent: 'North America',
+    scores: { density: 8, affluence: 7, diversity: 5, walkability: 9, greenery: 4, commercialMix: 6, nightlife: 9, foodScene: 9, artsCulture: 8, historicCharacter: 4, trendiness: 10, safety: 7, touristy: 6 },
+    priceLevel: 4,
+    tags: ['hipster', 'craft everything', 'converted warehouses', 'indie music', 'design-forward', 'waterfront'],
+    knownFor: ['Warehouse bars', 'Rooftop views of Manhattan', 'Vintage shopping'],
+    description: 'Ground zero for global hipster culture — converted warehouses, indie boutiques, and a waterfront nightlife scene.',
+  },
+  {
+    id: 'nyc-fidi', name: 'Financial District', city: 'New York', country: 'USA', continent: 'North America',
+    scores: { density: 9, affluence: 9, diversity: 4, walkability: 8, greenery: 3, commercialMix: 10, nightlife: 4, foodScene: 6, artsCulture: 4, historicCharacter: 7, trendiness: 4, safety: 8, touristy: 9 },
+    priceLevel: 5,
+    tags: ['financial district', 'skyscrapers', 'suits & bankers', 'historic', 'tourist landmark'],
+    knownFor: ['Wall Street', 'One World Trade Center', 'NYSE'],
+    description: 'The original American money district — canyon-like skyscrapers, the stock exchange, and a rapidly residential-izing office core.',
+  },
+
+  // ---------------- LONDON, UK ----------------
+  {
+    id: 'ldn-brixton', name: 'Brixton', city: 'London', country: 'UK', continent: 'Europe',
+    scores: { density: 8, affluence: 4, diversity: 8, walkability: 8, greenery: 4, commercialMix: 6, nightlife: 7, foodScene: 8, artsCulture: 8, historicCharacter: 7, trendiness: 7, safety: 6, touristy: 4 },
+    priceLevel: 2,
+    tags: ['historic Black British cultural hub', 'Caribbean food & music', 'market culture', 'gentrifying', 'community pride'],
+    knownFor: ['Brixton Market', 'Electric Avenue', 'Afro-Caribbean community'],
+    description: "London's historic Caribbean cultural heart — indoor markets, reggae and soul, and steep gentrification pressure on long-time residents.",
+  },
+  {
+    id: 'ldn-shoreditch', name: 'Shoreditch', city: 'London', country: 'UK', continent: 'Europe',
+    scores: { density: 8, affluence: 7, diversity: 5, walkability: 9, greenery: 2, commercialMix: 7, nightlife: 9, foodScene: 8, artsCulture: 9, historicCharacter: 5, trendiness: 10, safety: 6, touristy: 7 },
+    priceLevel: 4,
+    tags: ['hipster', 'street art', 'tech startups', 'converted warehouses', 'nightlife strip'],
+    knownFor: ['Brick Lane', 'Street art tours', 'Silicon Roundabout'],
+    description: 'East London\'s former industrial edge turned startup-and-street-art playground, with one of the city\'s densest nightlife strips.',
+  },
+  {
+    id: 'ldn-mayfair', name: 'Mayfair', city: 'London', country: 'UK', continent: 'Europe',
+    scores: { density: 6, affluence: 10, diversity: 4, walkability: 8, greenery: 5, commercialMix: 7, nightlife: 5, foodScene: 8, artsCulture: 6, historicCharacter: 9, trendiness: 3, safety: 9, touristy: 7 },
+    priceLevel: 5,
+    tags: ['old money', 'luxury shopping', 'embassies & hedge funds', 'Georgian architecture'],
+    knownFor: ['Bond Street', 'Private members\' clubs', 'Michelin-starred dining'],
+    description: "London's most expensive postcode — Georgian townhouses, private clubs, hedge funds, and Bond Street luxury shopping.",
+  },
+
+  // ---------------- PARIS, FRANCE ----------------
+  {
+    id: 'par-belleville', name: 'Belleville', city: 'Paris', country: 'France', continent: 'Europe',
+    scores: { density: 8, affluence: 4, diversity: 9, walkability: 8, greenery: 5, commercialMix: 5, nightlife: 6, foodScene: 8, artsCulture: 8, historicCharacter: 6, trendiness: 7, safety: 6, touristy: 3 },
+    priceLevel: 2,
+    tags: ['immigrant enclave', 'street art', 'multicultural food', 'artist studios', 'gentrifying', 'hilltop views'],
+    knownFor: ['Chinese & North African markets', 'Street art murals', 'Parc de Belleville views'],
+    description: "Paris's most multicultural hill — Chinese, North African, and Jewish communities layered together with a thriving artist and street-art scene.",
+  },
+  {
+    id: 'par-marais', name: 'Le Marais', city: 'Paris', country: 'France', continent: 'Europe',
+    scores: { density: 8, affluence: 7, diversity: 6, walkability: 9, greenery: 3, commercialMix: 7, nightlife: 7, foodScene: 8, artsCulture: 8, historicCharacter: 10, trendiness: 8, safety: 8, touristy: 8 },
+    priceLevel: 4,
+    tags: ['historic Jewish quarter', 'LGBTQ+ nightlife', 'medieval streets', 'boutique shopping', 'art galleries'],
+    knownFor: ['Place des Vosges', 'Jewish Quarter falafel', 'Art galleries'],
+    description: "A medieval quarter turned fashionable — historic Jewish bakeries, the city's main LGBTQ+ nightlife strip, and boutique-lined cobblestone streets.",
+  },
+  {
+    id: 'par-passy', name: 'Passy (16th)', city: 'Paris', country: 'France', continent: 'Europe',
+    scores: { density: 6, affluence: 10, diversity: 3, walkability: 7, greenery: 6, commercialMix: 4, nightlife: 3, foodScene: 6, artsCulture: 5, historicCharacter: 8, trendiness: 2, safety: 9, touristy: 3 },
+    priceLevel: 5,
+    tags: ['old money', 'haute bourgeoisie', 'embassies', 'quiet residential', 'grand apartments'],
+    knownFor: ['Trocadéro views of the Eiffel Tower', 'Bois de Boulogne', 'Private mansions'],
+    description: "Paris's grand bourgeois residential district — wide Haussmann apartments, embassies, and old-money quiet a world away from the tourist core.",
+  },
+
+  // ---------------- BERLIN, GERMANY ----------------
+  {
+    id: 'ber-kreuzberg', name: 'Kreuzberg', city: 'Berlin', country: 'Germany', continent: 'Europe',
+    scores: { density: 7, affluence: 4, diversity: 8, walkability: 8, greenery: 4, commercialMix: 5, nightlife: 9, foodScene: 8, artsCulture: 9, historicCharacter: 6, trendiness: 8, safety: 6, touristy: 5 },
+    priceLevel: 2,
+    tags: ['Turkish immigrant community', 'punk & counterculture', 'techno nightlife', 'street art', 'anti-gentrification activism'],
+    knownFor: ['Turkish markets', 'Techno clubs', 'Street art on the Wall remnants'],
+    description: "Berlin's punk-rooted, Turkish-influenced district — legendary techno clubs, immigrant food culture, and vocal resistance to gentrification.",
+  },
+  {
+    id: 'ber-mitte', name: 'Mitte', city: 'Berlin', country: 'Germany', continent: 'Europe',
+    scores: { density: 8, affluence: 8, diversity: 5, walkability: 9, greenery: 4, commercialMix: 8, nightlife: 7, foodScene: 8, artsCulture: 9, historicCharacter: 9, trendiness: 7, safety: 8, touristy: 9 },
+    priceLevel: 4,
+    tags: ['historic core', 'government district', 'galleries', 'luxury shopping', 'museums'],
+    knownFor: ['Museum Island', 'Brandenburg Gate', 'High-end galleries'],
+    description: "Reunified Berlin's polished center — museums, government buildings, and galleries where the wall once split the city.",
+  },
+  {
+    id: 'ber-charlottenburg', name: 'Charlottenburg', city: 'Berlin', country: 'Germany', continent: 'Europe',
+    scores: { density: 6, affluence: 8, diversity: 4, walkability: 7, greenery: 6, commercialMix: 6, nightlife: 4, foodScene: 6, artsCulture: 6, historicCharacter: 8, trendiness: 3, safety: 8, touristy: 5 },
+    priceLevel: 4,
+    tags: ['old West Berlin elegance', 'palace & gardens', 'upscale shopping', 'quiet residential'],
+    knownFor: ['Charlottenburg Palace', 'Kurfürstendamm shopping', 'Grand old apartments'],
+    description: "Former West Berlin's elegant, established west side — a royal palace, upscale boulevards, and a quieter, older-money pace.",
+  },
+
+  // ---------------- BARCELONA, SPAIN ----------------
+  {
+    id: 'bcn-raval', name: 'El Raval', city: 'Barcelona', country: 'Spain', continent: 'Europe',
+    scores: { density: 9, affluence: 3, diversity: 9, walkability: 9, greenery: 2, commercialMix: 6, nightlife: 8, foodScene: 7, artsCulture: 8, historicCharacter: 8, trendiness: 6, safety: 5, touristy: 6 },
+    priceLevel: 2,
+    tags: ['immigrant enclave', 'gritty & artsy', 'medieval alleys', 'contemporary art museum', 'multicultural food'],
+    knownFor: ['MACBA contemporary art museum', 'Pakistani & Filipino communities', 'Rambla del Raval'],
+    description: "Barcelona's dense, multicultural old quarter — narrow medieval alleys, immigrant-run eateries, and a contemporary art scene pushing against grit.",
+  },
+  {
+    id: 'bcn-gracia', name: 'Gràcia', city: 'Barcelona', country: 'Spain', continent: 'Europe',
+    scores: { density: 7, affluence: 6, diversity: 5, walkability: 9, greenery: 4, commercialMix: 5, nightlife: 7, foodScene: 7, artsCulture: 8, historicCharacter: 7, trendiness: 8, safety: 8, touristy: 4 },
+    priceLevel: 3,
+    tags: ['bohemian', 'independent village feel', 'plazas & terraces', 'indie boutiques', 'young professionals'],
+    knownFor: ['Plaça del Sol', 'Festa Major de Gràcia', 'Park Güell nearby'],
+    description: 'A once-independent village absorbed by the city — plaza culture, indie boutiques, and a laid-back bohemian, village-like identity.',
+  },
+  {
+    id: 'bcn-eixample', name: 'Eixample', city: 'Barcelona', country: 'Spain', continent: 'Europe',
+    scores: { density: 8, affluence: 8, diversity: 4, walkability: 8, greenery: 4, commercialMix: 8, nightlife: 6, foodScene: 8, artsCulture: 7, historicCharacter: 8, trendiness: 5, safety: 8, touristy: 8 },
+    priceLevel: 4,
+    tags: ['grid-planned elegance', 'Modernista architecture', 'upscale shopping', 'LGBTQ+ district (Gaixample)'],
+    knownFor: ['Sagrada Família', 'Casa Batlló', 'Passeig de Gràcia shopping'],
+    description: "Barcelona's grand 19th-century grid — Gaudí landmarks, upscale shopping boulevards, and the city's main LGBTQ+ district within it.",
+  },
+
+  // ---------------- MADRID, SPAIN ----------------
+  {
+    id: 'mad-lavapies', name: 'Lavapiés', city: 'Madrid', country: 'Spain', continent: 'Europe',
+    scores: { density: 8, affluence: 3, diversity: 9, walkability: 9, greenery: 2, commercialMix: 5, nightlife: 7, foodScene: 7, artsCulture: 8, historicCharacter: 7, trendiness: 7, safety: 5, touristy: 4 },
+    priceLevel: 2,
+    tags: ['immigrant enclave', 'multicultural food', 'activist scene', 'street art', 'gentrifying'],
+    knownFor: ['South Asian & North African communities', 'Independent theaters', 'La Tabacalera art center'],
+    description: "Madrid's most multicultural neighborhood — South Asian and North African communities, activist energy, and a gritty-turned-artsy identity.",
+  },
+  {
+    id: 'mad-malasana', name: 'Malasaña', city: 'Madrid', country: 'Spain', continent: 'Europe',
+    scores: { density: 8, affluence: 6, diversity: 4, walkability: 9, greenery: 2, commercialMix: 6, nightlife: 9, foodScene: 8, artsCulture: 8, historicCharacter: 6, trendiness: 9, safety: 7, touristy: 5 },
+    priceLevel: 3,
+    tags: ['hipster', 'indie/punk roots', 'vintage shops', 'bar-hopping nightlife', 'young crowd'],
+    knownFor: ['La Movida Madrileña history', 'Vintage shops', 'Dense bar scene'],
+    description: "Birthplace of Madrid's 1980s counterculture movement — now a dense grid of vintage shops, indie bars, and nonstop nightlife.",
+  },
+  {
+    id: 'mad-salamanca', name: 'Salamanca', city: 'Madrid', country: 'Spain', continent: 'Europe',
+    scores: { density: 7, affluence: 10, diversity: 3, walkability: 8, greenery: 4, commercialMix: 7, nightlife: 4, foodScene: 7, artsCulture: 5, historicCharacter: 7, trendiness: 3, safety: 9, touristy: 5 },
+    priceLevel: 5,
+    tags: ['old money', 'luxury shopping', 'grid-planned elegance', 'quiet residential'],
+    knownFor: ['Calle Serrano designer shopping', 'Retiro Park nearby', 'Upscale apartments'],
+    description: "Madrid's answer to Mayfair — designer boutiques, wide elegant blocks, and the city's wealthiest, most conservative residential core.",
+  },
+
+  // ---------------- ROME, ITALY ----------------
+  {
+    id: 'rom-trastevere', name: 'Trastevere', city: 'Rome', country: 'Italy', continent: 'Europe',
+    scores: { density: 7, affluence: 6, diversity: 5, walkability: 9, greenery: 3, commercialMix: 6, nightlife: 8, foodScene: 9, artsCulture: 7, historicCharacter: 9, trendiness: 6, safety: 7, touristy: 8 },
+    priceLevel: 3,
+    tags: ['medieval alleys', 'trattoria culture', 'bohemian history', 'student nightlife', 'cobblestone charm'],
+    knownFor: ['Trattorias & wine bars', 'Santa Maria in Trastevere', 'Cobblestone nightlife'],
+    description: "Rome's postcard-bohemian quarter — ivy-covered medieval alleys, trattorias, and a nightlife scene that draws students and tourists alike.",
+  },
+  {
+    id: 'rom-testaccio', name: 'Testaccio', city: 'Rome', country: 'Italy', continent: 'Europe',
+    scores: { density: 6, affluence: 5, diversity: 4, walkability: 8, greenery: 3, commercialMix: 5, nightlife: 6, foodScene: 9, artsCulture: 5, historicCharacter: 7, trendiness: 6, safety: 8, touristy: 4 },
+    priceLevel: 2,
+    tags: ['working-class roots', 'authentic food market', 'nose-to-tail cuisine', 'local not touristy'],
+    knownFor: ['Testaccio Market', 'Roman offal cuisine', 'Former slaughterhouse arts complex'],
+    description: "A former working-class slaughterhouse district now considered Rome's true culinary heart, with a market locals actually shop at.",
+  },
+  {
+    id: 'rom-parioli', name: 'Parioli', city: 'Rome', country: 'Italy', continent: 'Europe',
+    scores: { density: 5, affluence: 10, diversity: 3, walkability: 6, greenery: 7, commercialMix: 4, nightlife: 3, foodScene: 6, artsCulture: 4, historicCharacter: 5, trendiness: 2, safety: 9, touristy: 2 },
+    priceLevel: 5,
+    tags: ['old money', 'embassies', 'leafy residential', 'quiet elegance'],
+    knownFor: ['Villa Borghese proximity', 'Embassy row', 'Upscale apartment blocks'],
+    description: "Rome's leafy, embassy-lined residential enclave for old money — quiet, green, and largely untouched by tourism.",
+  },
+
+  // ---------------- AMSTERDAM, NETHERLANDS ----------------
+  {
+    id: 'ams-depijp', name: 'De Pijp', city: 'Amsterdam', country: 'Netherlands', continent: 'Europe',
+    scores: { density: 8, affluence: 6, diversity: 7, walkability: 9, greenery: 3, commercialMix: 6, nightlife: 7, foodScene: 8, artsCulture: 7, historicCharacter: 6, trendiness: 8, safety: 8, touristy: 5 },
+    priceLevel: 3,
+    tags: ['multicultural market', 'former working-class', 'canal-lined', 'young professionals', 'diverse food scene'],
+    knownFor: ['Albert Cuyp Market', 'Heineken Experience', 'Sarphatipark'],
+    description: 'A former working-class canal district turned diverse, foodie-favorite neighborhood built around a legendary street market.',
+  },
+  {
+    id: 'ams-jordaan', name: 'Jordaan', city: 'Amsterdam', country: 'Netherlands', continent: 'Europe',
+    scores: { density: 7, affluence: 8, diversity: 3, walkability: 9, greenery: 4, commercialMix: 6, nightlife: 5, foodScene: 7, artsCulture: 7, historicCharacter: 9, trendiness: 6, safety: 9, touristy: 7 },
+    priceLevel: 4,
+    tags: ['picturesque canals', 'gentrified working-class', 'art galleries', 'boutique shopping'],
+    knownFor: ['Canal houses', 'Anne Frank House nearby', 'Boutique galleries'],
+    description: "Amsterdam's prettiest canal quarter — once working-class, now a gentrified maze of galleries, boutiques, and postcard bridges.",
+  },
+  {
+    id: 'ams-zuid', name: 'Zuid', city: 'Amsterdam', country: 'Netherlands', continent: 'Europe',
+    scores: { density: 6, affluence: 9, diversity: 5, walkability: 7, greenery: 6, commercialMix: 6, nightlife: 3, foodScene: 6, artsCulture: 5, historicCharacter: 4, trendiness: 4, safety: 9, touristy: 3 },
+    priceLevel: 5,
+    tags: ['business district', 'old money residential', 'international expats', 'modern architecture'],
+    knownFor: ['Zuidas financial district', 'Vondelpark edge', 'International schools'],
+    description: "Amsterdam's modern business and old-money district — a financial center by day, quiet upscale residential streets by night.",
+  },
+
+  // ---------------- LISBON, PORTUGAL ----------------
+  {
+    id: 'lis-mouraria', name: 'Mouraria', city: 'Lisbon', country: 'Portugal', continent: 'Europe',
+    scores: { density: 7, affluence: 3, diversity: 8, walkability: 8, greenery: 2, commercialMix: 5, nightlife: 6, foodScene: 7, artsCulture: 8, historicCharacter: 9, trendiness: 6, safety: 6, touristy: 6 },
+    priceLevel: 2,
+    tags: ['immigrant enclave', 'birthplace of fado', 'hillside alleys', 'gentrifying'],
+    knownFor: ['Fado music houses', 'Multiethnic food stalls', 'Miradouro viewpoints'],
+    description: 'The birthplace of fado music and one of Lisbon\'s most multicultural quarters, spilling down a hillside of tiled facades.',
+  },
+  {
+    id: 'lis-principe', name: 'Príncipe Real', city: 'Lisbon', country: 'Portugal', continent: 'Europe',
+    scores: { density: 6, affluence: 8, diversity: 5, walkability: 9, greenery: 6, commercialMix: 6, nightlife: 7, foodScene: 8, artsCulture: 7, historicCharacter: 8, trendiness: 8, safety: 8, touristy: 6 },
+    priceLevel: 4,
+    tags: ['LGBTQ+ friendly', 'boutique shopping', 'leafy garden square', 'design-forward restaurants'],
+    knownFor: ['Príncipe Real Garden', 'Concept stores', 'Rooftop bars'],
+    description: "Lisbon's chic garden-square district — concept stores, design-forward restaurants, and the city's main LGBTQ+ nightlife.",
+  },
+  {
+    id: 'lis-chiado', name: 'Chiado', city: 'Lisbon', country: 'Portugal', continent: 'Europe',
+    scores: { density: 7, affluence: 8, diversity: 4, walkability: 9, greenery: 2, commercialMix: 8, nightlife: 6, foodScene: 7, artsCulture: 8, historicCharacter: 9, trendiness: 5, safety: 8, touristy: 9 },
+    priceLevel: 4,
+    tags: ['historic literary quarter', 'elegant shopping', 'theaters', 'tourist-heavy'],
+    knownFor: ['Café A Brasileira', 'Historic bookshops', 'Santa Justa Lift nearby'],
+    description: "Lisbon's elegant literary and theater district — historic cafés, grand shopping streets, and heavy tourist traffic.",
+  },
+
+  // ---------------- VIENNA, AUSTRIA ----------------
+  {
+    id: 'vie-neubau', name: 'Neubau', city: 'Vienna', country: 'Austria', continent: 'Europe',
+    scores: { density: 7, affluence: 6, diversity: 5, walkability: 9, greenery: 3, commercialMix: 6, nightlife: 6, foodScene: 7, artsCulture: 8, historicCharacter: 6, trendiness: 8, safety: 9, touristy: 5 },
+    priceLevel: 3,
+    tags: ['bohemian design district', 'indie boutiques', 'museum quarter adjacent', 'young creatives'],
+    knownFor: ['MuseumsQuartier', 'Independent designer shops', 'Street cafés'],
+    description: "Vienna's creative, boutique-lined district next to the MuseumsQuartier — the city's most bohemian, design-savvy quarter.",
+  },
+  {
+    id: 'vie-leopoldstadt', name: 'Leopoldstadt', city: 'Vienna', country: 'Austria', continent: 'Europe',
+    scores: { density: 6, affluence: 5, diversity: 8, walkability: 7, greenery: 5, commercialMix: 5, nightlife: 5, foodScene: 6, artsCulture: 6, historicCharacter: 7, trendiness: 6, safety: 8, touristy: 4 },
+    priceLevel: 2,
+    tags: ['historic Jewish quarter', 'immigrant communities', 'up-and-coming', 'riverside park'],
+    knownFor: ['Prater amusement park', 'Historic synagogues', 'Karmelitermarkt'],
+    description: "Vienna's historic Jewish quarter and traditional immigrant gateway — now diversifying and rising, next to the giant Prater park.",
+  },
+  {
+    id: 'vie-innerestadt', name: 'Innere Stadt', city: 'Vienna', country: 'Austria', continent: 'Europe',
+    scores: { density: 7, affluence: 9, diversity: 3, walkability: 9, greenery: 3, commercialMix: 8, nightlife: 5, foodScene: 7, artsCulture: 9, historicCharacter: 10, trendiness: 3, safety: 9, touristy: 10 },
+    priceLevel: 5,
+    tags: ['imperial old town', 'palaces & opera', 'luxury shopping', 'UNESCO heritage'],
+    knownFor: ['St. Stephen\'s Cathedral', 'Vienna State Opera', 'Hofburg Palace'],
+    description: "The imperial heart of Vienna — palaces, the opera house, and grand old-money luxury within a UNESCO-listed historic core.",
+  },
+
+  // ---------------- PRAGUE, CZECHIA ----------------
+  {
+    id: 'prg-zizkov', name: 'Žižkov', city: 'Prague', country: 'Czechia', continent: 'Europe',
+    scores: { density: 7, affluence: 4, diversity: 4, walkability: 8, greenery: 5, commercialMix: 4, nightlife: 9, foodScene: 6, artsCulture: 6, historicCharacter: 6, trendiness: 7, safety: 7, touristy: 3 },
+    priceLevel: 2,
+    tags: ['working-class roots', 'highest pub density in Europe', 'bohemian nightlife', 'local, not touristy'],
+    knownFor: ['Highest concentration of pubs in Europe', 'Žižkov Television Tower', 'Vítkov Hill'],
+    description: "A gritty, working-class hill famous for having more pubs per capita than anywhere in Europe — proudly unpolished and local.",
+  },
+  {
+    id: 'prg-vinohrady', name: 'Vinohrady', city: 'Prague', country: 'Czechia', continent: 'Europe',
+    scores: { density: 6, affluence: 7, diversity: 5, walkability: 8, greenery: 6, commercialMix: 5, nightlife: 6, foodScene: 7, artsCulture: 6, historicCharacter: 7, trendiness: 7, safety: 9, touristy: 3 },
+    priceLevel: 3,
+    tags: ['LGBTQ+ friendly', 'Art Nouveau architecture', 'leafy squares', 'expat-popular'],
+    knownFor: ['Riegrovy Sady park', 'Art Nouveau buildings', 'Craft beer bars'],
+    description: "Prague's elegant, leafy residential district — Art Nouveau facades, park-lined squares, and the city's main LGBTQ+ scene.",
+  },
+  {
+    id: 'prg-malastrana', name: 'Malá Strana', city: 'Prague', country: 'Czechia', continent: 'Europe',
+    scores: { density: 5, affluence: 9, diversity: 3, walkability: 8, greenery: 5, commercialMix: 5, nightlife: 3, foodScene: 6, artsCulture: 8, historicCharacter: 10, trendiness: 2, safety: 9, touristy: 9 },
+    priceLevel: 5,
+    tags: ['baroque old town', 'castle district', 'embassies', 'tourist landmark'],
+    knownFor: ['Prague Castle', 'Charles Bridge', 'Baroque palaces'],
+    description: "Prague's postcard-baroque quarter beneath the castle — embassies, palaces, and near-constant tourist crowds.",
+  },
+
+  // ---------------- ISTANBUL, TURKEY ----------------
+  {
+    id: 'ist-kadikoy', name: 'Kadıköy', city: 'Istanbul', country: 'Turkey', continent: 'Middle East',
+    scores: { density: 8, affluence: 6, diversity: 6, walkability: 9, greenery: 4, commercialMix: 6, nightlife: 8, foodScene: 9, artsCulture: 8, historicCharacter: 6, trendiness: 8, safety: 8, touristy: 3 },
+    priceLevel: 2,
+    tags: ['bohemian', 'Asian-side ferry culture', 'street food & bars', 'secular young crowd'],
+    knownFor: ['Kadıköy fish market', 'Ferry to Europe side', 'Live music bars'],
+    description: "Istanbul's laid-back Asian-side hub — ferry culture, a legendary food market, and the city's most bohemian, secular nightlife.",
+  },
+  {
+    id: 'ist-beyoglu', name: 'Beyoğlu', city: 'Istanbul', country: 'Turkey', continent: 'Middle East',
+    scores: { density: 9, affluence: 5, diversity: 6, walkability: 9, greenery: 2, commercialMix: 8, nightlife: 9, foodScene: 8, artsCulture: 9, historicCharacter: 9, trendiness: 8, safety: 6, touristy: 9 },
+    priceLevel: 3,
+    tags: ['historic European quarter', 'nightlife strip', 'street art', 'tourist-heavy'],
+    knownFor: ['Istiklal Avenue', 'Galata Tower', 'Rooftop bars'],
+    description: "Istanbul's historic European-side nightlife spine — a pedestrian avenue packed with bars, galleries, and tourists.",
+  },
+  {
+    id: 'ist-nisantasi', name: 'Nişantaşı', city: 'Istanbul', country: 'Turkey', continent: 'Middle East',
+    scores: { density: 6, affluence: 10, diversity: 3, walkability: 8, greenery: 3, commercialMix: 7, nightlife: 4, foodScene: 7, artsCulture: 5, historicCharacter: 5, trendiness: 4, safety: 9, touristy: 4 },
+    priceLevel: 5,
+    tags: ['old money', 'luxury shopping', 'secular elite', 'designer boutiques'],
+    knownFor: ['Designer flagship stores', 'Upscale cafés', 'City\'s wealthiest apartments'],
+    description: "Istanbul's most affluent district — designer flagship stores and a secular, Western-leaning upper class.",
+  },
+
+  // ---------------- TOKYO, JAPAN ----------------
+  {
+    id: 'tyo-shimokitazawa', name: 'Shimokitazawa', city: 'Tokyo', country: 'Japan', continent: 'Asia',
+    scores: { density: 7, affluence: 5, diversity: 3, walkability: 9, greenery: 3, commercialMix: 6, nightlife: 7, foodScene: 8, artsCulture: 9, historicCharacter: 5, trendiness: 8, safety: 9, touristy: 5 },
+    priceLevel: 2,
+    tags: ['bohemian', 'vintage shops', 'indie theater & music', 'maze-like alleys', 'student-adjacent'],
+    knownFor: ['Vintage clothing stores', 'Live-house music venues', 'Indie theaters'],
+    description: "Tokyo's bohemian village of narrow alleys — vintage shops, indie theater, and a countercultural streak rare in the mega-city.",
+  },
+  {
+    id: 'tyo-shibuya', name: 'Shibuya', city: 'Tokyo', country: 'Japan', continent: 'Asia',
+    scores: { density: 10, affluence: 6, diversity: 4, walkability: 9, greenery: 2, commercialMix: 9, nightlife: 9, foodScene: 8, artsCulture: 7, historicCharacter: 3, trendiness: 9, safety: 9, touristy: 9 },
+    priceLevel: 3,
+    tags: ['youth fashion capital', 'famous scramble crossing', 'nightlife', 'pop culture'],
+    knownFor: ['Shibuya Crossing', 'Youth fashion malls', 'Nightclubs'],
+    description: "Tokyo's youth-culture epicenter — the world's busiest pedestrian crossing surrounded by fashion, nightlife, and pop culture.",
+  },
+  {
+    id: 'tyo-ginza', name: 'Ginza', city: 'Tokyo', country: 'Japan', continent: 'Asia',
+    scores: { density: 8, affluence: 10, diversity: 3, walkability: 9, greenery: 2, commercialMix: 9, nightlife: 5, foodScene: 9, artsCulture: 6, historicCharacter: 7, trendiness: 4, safety: 10, touristy: 8 },
+    priceLevel: 5,
+    tags: ['luxury shopping', 'old money', 'Michelin dining', 'flagship department stores'],
+    knownFor: ['Flagship luxury boutiques', 'Michelin-starred sushi', 'Kabuki-za theater'],
+    description: "Tokyo's original luxury district — flagship department stores, the highest concentration of Michelin stars, and old-money polish.",
+  },
+
+  // ---------------- SEOUL, SOUTH KOREA ----------------
+  {
+    id: 'seo-hongdae', name: 'Hongdae', city: 'Seoul', country: 'South Korea', continent: 'Asia',
+    scores: { density: 8, affluence: 5, diversity: 4, walkability: 9, greenery: 2, commercialMix: 7, nightlife: 10, foodScene: 8, artsCulture: 8, historicCharacter: 3, trendiness: 9, safety: 8, touristy: 7 },
+    priceLevel: 2,
+    tags: ['university nightlife', 'indie music scene', 'street performers', 'K-pop adjacent'],
+    knownFor: ['Indie live clubs', 'Street busking', 'Art university crowd'],
+    description: "Seoul's youthful, art-school-fueled nightlife district — indie music clubs, street performers, and nonstop energy till dawn.",
+  },
+  {
+    id: 'seo-itaewon', name: 'Itaewon', city: 'Seoul', country: 'South Korea', continent: 'Asia',
+    scores: { density: 7, affluence: 6, diversity: 9, walkability: 8, greenery: 2, commercialMix: 7, nightlife: 9, foodScene: 9, artsCulture: 7, historicCharacter: 5, trendiness: 7, safety: 7, touristy: 8 },
+    priceLevel: 3,
+    tags: ['expat & immigrant hub', 'LGBTQ+ friendly', 'international food scene', 'nightlife'],
+    knownFor: ['International restaurant row', 'Nearby US military base history', 'LGBTQ+ nightlife strip'],
+    description: "Seoul's most international neighborhood — built around a former US base, now the city's melting-pot food and nightlife hub.",
+  },
+  {
+    id: 'seo-gangnam', name: 'Gangnam', city: 'Seoul', country: 'South Korea', continent: 'Asia',
+    scores: { density: 8, affluence: 10, diversity: 3, walkability: 8, greenery: 3, commercialMix: 8, nightlife: 7, foodScene: 8, artsCulture: 5, historicCharacter: 2, trendiness: 6, safety: 9, touristy: 6 },
+    priceLevel: 5,
+    tags: ['old money new money', 'plastic surgery clinics', 'luxury shopping', 'status symbol'],
+    knownFor: ['"Gangnam Style" fame', 'Luxury department stores', 'Cosmetic surgery district'],
+    description: "Seoul's status district — glossy high-rises, luxury malls, and a reputation as the city's ultimate wealth signal.",
+  },
+
+  // ---------------- SHANGHAI, CHINA ----------------
+  {
+    id: 'sha-frenchconcession', name: 'French Concession', city: 'Shanghai', country: 'China', continent: 'Asia',
+    scores: { density: 8, affluence: 8, diversity: 6, walkability: 9, greenery: 6, commercialMix: 6, nightlife: 8, foodScene: 9, artsCulture: 8, historicCharacter: 9, trendiness: 8, safety: 9, touristy: 6 },
+    priceLevel: 4,
+    tags: ['colonial-era architecture', 'tree-lined boutique streets', 'expat-popular', 'wine bars'],
+    knownFor: ['Tree-lined plane-tree avenues', 'Colonial villas', 'Boutique cafés'],
+    description: "Shanghai's leafy former colonial quarter — plane-tree avenues, converted villas, and the city's densest concentration of boutiques and bars.",
+  },
+  {
+    id: 'sha-jingan', name: "Jing'an", city: 'Shanghai', country: 'China', continent: 'Asia',
+    scores: { density: 9, affluence: 8, diversity: 5, walkability: 8, greenery: 4, commercialMix: 8, nightlife: 6, foodScene: 8, artsCulture: 6, historicCharacter: 6, trendiness: 6, safety: 9, touristy: 5 },
+    priceLevel: 4,
+    tags: ['upscale mixed-use', 'temple amid skyscrapers', 'luxury malls', 'international offices'],
+    knownFor: ['Jing\'an Temple', 'Luxury shopping malls', 'International corporate offices'],
+    description: 'A polished mixed-use district where a 1,000-year-old temple sits beneath glass towers of luxury malls and multinational offices.',
+  },
+  {
+    id: 'sha-pudong', name: 'Pudong', city: 'Shanghai', country: 'China', continent: 'Asia',
+    scores: { density: 8, affluence: 9, diversity: 4, walkability: 5, greenery: 3, commercialMix: 9, nightlife: 5, foodScene: 6, artsCulture: 4, historicCharacter: 1, trendiness: 5, safety: 9, touristy: 8 },
+    priceLevel: 5,
+    tags: ['futuristic skyline', 'financial district', 'new money', 'high-rise living'],
+    knownFor: ['Shanghai skyline & Oriental Pearl Tower', 'Financial district', 'Skybridge malls'],
+    description: "Shanghai's futuristic financial skyline — built from farmland in the 1990s into a forest of supertall towers and new money.",
+  },
+
+  // ---------------- HONG KONG ----------------
+  {
+    id: 'hk-shamshuipo', name: 'Sham Shui Po', city: 'Hong Kong', country: 'China', continent: 'Asia',
+    scores: { density: 10, affluence: 3, diversity: 6, walkability: 8, greenery: 1, commercialMix: 7, nightlife: 5, foodScene: 8, artsCulture: 5, historicCharacter: 7, trendiness: 5, safety: 6, touristy: 3 },
+    priceLevel: 1,
+    tags: ['working-class', 'street markets', 'immigrant community', 'authentic street food'],
+    knownFor: ['Fabric & electronics markets', 'Cheap authentic dai pai dong food', 'Dense tenement blocks'],
+    description: "Hong Kong's gritty, working-class market district — fabric and electronics stalls, cheap authentic street food, dense old tenements.",
+  },
+  {
+    id: 'hk-soho', name: 'SoHo / Sheung Wan', city: 'Hong Kong', country: 'China', continent: 'Asia',
+    scores: { density: 8, affluence: 8, diversity: 6, walkability: 6, greenery: 3, commercialMix: 7, nightlife: 9, foodScene: 9, artsCulture: 7, historicCharacter: 7, trendiness: 8, safety: 9, touristy: 6 },
+    priceLevel: 4,
+    tags: ['expat nightlife', 'outdoor escalator', 'antique shops', 'international dining'],
+    knownFor: ['Central–Mid-Levels Escalator', 'Antique shops on Hollywood Road', 'International restaurant row'],
+    description: 'A steep, escalator-connected district of antique shops by day, international restaurant-and-bar-hopping by night.',
+  },
+  {
+    id: 'hk-thepeak', name: 'The Peak', city: 'Hong Kong', country: 'China', continent: 'Asia',
+    scores: { density: 3, affluence: 10, diversity: 4, walkability: 4, greenery: 8, commercialMix: 2, nightlife: 1, foodScene: 4, artsCulture: 2, historicCharacter: 5, trendiness: 2, safety: 10, touristy: 8 },
+    priceLevel: 5,
+    tags: ['old money', 'mountaintop mansions', 'skyline views', 'exclusive & quiet'],
+    knownFor: ['Victoria Peak Tram', 'Panoramic skyline views', 'Ultra-luxury mansions'],
+    description: "Hong Kong's most exclusive address — mountaintop mansions, panoramic skyline views, and the city's ultimate wealth signal.",
+  },
+
+  // ---------------- SINGAPORE ----------------
+  {
+    id: 'sin-tiongbahru', name: 'Tiong Bahru', city: 'Singapore', country: 'Singapore', continent: 'Asia',
+    scores: { density: 6, affluence: 7, diversity: 4, walkability: 9, greenery: 5, commercialMix: 5, nightlife: 4, foodScene: 8, artsCulture: 7, historicCharacter: 8, trendiness: 8, safety: 10, touristy: 5 },
+    priceLevel: 3,
+    tags: ['Art Deco heritage estate', 'indie cafés & bookshops', 'hawker food', 'gentrified'],
+    knownFor: ['Art Deco public housing', 'Indie bookshops & cafés', 'Tiong Bahru Market hawker food'],
+    description: "Singapore's Art Deco public-housing estate turned hipster enclave — indie bookshops and cafés wrapped around a beloved hawker market.",
+  },
+  {
+    id: 'sin-kampongglam', name: 'Kampong Glam', city: 'Singapore', country: 'Singapore', continent: 'Asia',
+    scores: { density: 7, affluence: 5, diversity: 7, walkability: 9, greenery: 2, commercialMix: 7, nightlife: 6, foodScene: 8, artsCulture: 7, historicCharacter: 9, trendiness: 6, safety: 9, touristy: 6 },
+    priceLevel: 2,
+    tags: ['historic Malay-Muslim quarter', 'shisha cafés', 'textile & perfume shops', 'mosque district'],
+    knownFor: ['Sultan Mosque', 'Haji Lane boutiques', 'Middle Eastern & Malay food'],
+    description: "Singapore's historic Malay-Muslim quarter — a golden-domed mosque, shisha cafés, and narrow lanes of independent boutiques.",
+  },
+  {
+    id: 'sin-orchard', name: 'Orchard Road', city: 'Singapore', country: 'Singapore', continent: 'Asia',
+    scores: { density: 7, affluence: 9, diversity: 5, walkability: 8, greenery: 5, commercialMix: 9, nightlife: 5, foodScene: 7, artsCulture: 4, historicCharacter: 4, trendiness: 4, safety: 10, touristy: 9 },
+    priceLevel: 5,
+    tags: ['luxury shopping mile', 'flagship malls', 'tourist-heavy', 'corporate hotels'],
+    knownFor: ['Miles of shopping malls', 'Flagship luxury stores', 'Tourist hotel strip'],
+    description: "Singapore's mile-long shopping spine — wall-to-wall malls, luxury flagships, and constant tourist and shopper foot traffic.",
+  },
+
+  // ---------------- BANGKOK, THAILAND ----------------
+  {
+    id: 'bkk-ari', name: 'Ari', city: 'Bangkok', country: 'Thailand', continent: 'Asia',
+    scores: { density: 6, affluence: 7, diversity: 3, walkability: 8, greenery: 5, commercialMix: 6, nightlife: 6, foodScene: 8, artsCulture: 6, historicCharacter: 4, trendiness: 9, safety: 8, touristy: 3 },
+    priceLevel: 3,
+    tags: ['hipster café culture', 'leafy sois', 'young professionals', 'local not touristy'],
+    knownFor: ['Specialty coffee shops', 'Trendy brunch spots', 'Leafy residential lanes'],
+    description: "Bangkok's leafy, café-dense favorite of young professionals — specialty coffee and brunch spots tucked into quiet side streets.",
+  },
+  {
+    id: 'bkk-chinatown', name: 'Chinatown (Yaowarat)', city: 'Bangkok', country: 'Thailand', continent: 'Asia',
+    scores: { density: 9, affluence: 4, diversity: 6, walkability: 8, greenery: 1, commercialMix: 8, nightlife: 7, foodScene: 9, artsCulture: 6, historicCharacter: 9, trendiness: 6, safety: 6, touristy: 8 },
+    priceLevel: 2,
+    tags: ['historic Chinese enclave', 'legendary street food', 'gold shops', 'neon-lit chaos'],
+    knownFor: ['Street food stalls', 'Gold shops', 'Neon-lit Yaowarat Road'],
+    description: 'A neon-lit, century-old Chinese enclave famous for some of the best street food on earth and glittering gold-shop rows.',
+  },
+  {
+    id: 'bkk-sukhumvit', name: 'Sukhumvit', city: 'Bangkok', country: 'Thailand', continent: 'Asia',
+    scores: { density: 9, affluence: 7, diversity: 7, walkability: 6, greenery: 3, commercialMix: 8, nightlife: 9, foodScene: 9, artsCulture: 5, historicCharacter: 3, trendiness: 6, safety: 7, touristy: 8 },
+    priceLevel: 4,
+    tags: ['expat hub', 'international dining', 'rooftop nightlife', 'shopping malls'],
+    knownFor: ['Rooftop bars', 'International restaurant scene', 'Expat condo towers'],
+    description: "Bangkok's sprawling international corridor — expat condos, rooftop bars, and one of Asia's most diverse dining scenes.",
+  },
+
+  // ---------------- MUMBAI, INDIA ----------------
+  {
+    id: 'mum-bandra', name: 'Bandra', city: 'Mumbai', country: 'India', continent: 'Asia',
+    scores: { density: 8, affluence: 8, diversity: 6, walkability: 6, greenery: 4, commercialMix: 6, nightlife: 8, foodScene: 8, artsCulture: 8, historicCharacter: 6, trendiness: 9, safety: 7, touristy: 4 },
+    priceLevel: 3,
+    tags: ['Bollywood celebrity hub', 'Portuguese colonial roots', 'trendy cafés', 'nightlife'],
+    knownFor: ['Bollywood celebrity homes', 'Bandstand promenade', 'Trendy cafés & bars'],
+    description: "Mumbai's 'Queen of the Suburbs' — Portuguese-era churches beside Bollywood mansions, trendy cafés, and the city's best nightlife.",
+  },
+  {
+    id: 'mum-colaba', name: 'Colaba', city: 'Mumbai', country: 'India', continent: 'Asia',
+    scores: { density: 8, affluence: 7, diversity: 5, walkability: 7, greenery: 3, commercialMix: 7, nightlife: 6, foodScene: 7, artsCulture: 8, historicCharacter: 9, trendiness: 5, safety: 7, touristy: 9 },
+    priceLevel: 3,
+    tags: ['colonial architecture', 'art galleries', 'tourist landmark', 'street markets'],
+    knownFor: ['Gateway of India', 'Colonial-era architecture', 'Causeway street market'],
+    description: "Mumbai's colonial-era showcase — the Gateway of India, art galleries, and a bustling tourist-and-shopping street market.",
+  },
+  {
+    id: 'mum-malabarhill', name: 'Malabar Hill', city: 'Mumbai', country: 'India', continent: 'Asia',
+    scores: { density: 6, affluence: 10, diversity: 3, walkability: 5, greenery: 7, commercialMix: 2, nightlife: 2, foodScene: 5, artsCulture: 3, historicCharacter: 5, trendiness: 2, safety: 9, touristy: 3 },
+    priceLevel: 5,
+    tags: ['old money', 'hilltop mansions', 'sea views', 'exclusive & quiet'],
+    knownFor: ['Hanging Gardens', 'Billionaire residences', 'Sea-facing high-rises'],
+    description: "Mumbai's most exclusive address — hilltop mansions and sea-view towers housing the city's billionaires and old elite families.",
+  },
+
+  // ---------------- DUBAI, UAE ----------------
+  {
+    id: 'dxb-alfahidi', name: 'Al Fahidi / Deira', city: 'Dubai', country: 'UAE', continent: 'Middle East',
+    scores: { density: 7, affluence: 4, diversity: 9, walkability: 7, greenery: 1, commercialMix: 8, nightlife: 3, foodScene: 8, artsCulture: 7, historicCharacter: 9, trendiness: 4, safety: 8, touristy: 8 },
+    priceLevel: 2,
+    tags: ['historic old town', 'South Asian & Iranian traders', 'gold & spice souks', 'wind-tower architecture'],
+    knownFor: ['Gold Souk & Spice Souk', 'Abra water-taxi crossings', 'Al Fahidi historic district'],
+    description: "Old Dubai before the skyscrapers — gold and spice souks, wind-tower architecture, and a South Asian and Iranian trading-community heart.",
+  },
+  {
+    id: 'dxb-jumeirah', name: 'Jumeirah', city: 'Dubai', country: 'UAE', continent: 'Middle East',
+    scores: { density: 4, affluence: 9, diversity: 6, walkability: 4, greenery: 5, commercialMix: 4, nightlife: 4, foodScene: 7, artsCulture: 3, historicCharacter: 3, trendiness: 4, safety: 9, touristy: 8 },
+    priceLevel: 5,
+    tags: ['beachfront villas', 'expat family enclave', 'quiet luxury', 'iconic hotel skyline'],
+    knownFor: ['Burj Al Arab', 'Beachfront villa compounds', 'Kite Beach'],
+    description: 'A quiet, beachfront villa district for wealthy expat families — sail-shaped hotel icon included, far from downtown density.',
+  },
+  {
+    id: 'dxb-downtown', name: 'Downtown Dubai', city: 'Dubai', country: 'UAE', continent: 'Middle East',
+    scores: { density: 8, affluence: 9, diversity: 7, walkability: 6, greenery: 3, commercialMix: 9, nightlife: 6, foodScene: 8, artsCulture: 5, historicCharacter: 1, trendiness: 7, safety: 9, touristy: 10 },
+    priceLevel: 5,
+    tags: ['skyscraper skyline', 'mega-mall culture', 'new money', 'global expat mix'],
+    knownFor: ['Burj Khalifa', 'Dubai Mall', 'Dubai Fountain'],
+    description: "Dubai's futuristic showpiece — the world's tallest tower, its biggest mall, and a global expat population with no single majority.",
+  },
+
+  // ---------------- TEL AVIV, ISRAEL ----------------
+  {
+    id: 'tlv-florentin', name: 'Florentin', city: 'Tel Aviv', country: 'Israel', continent: 'Middle East',
+    scores: { density: 7, affluence: 4, diversity: 5, walkability: 8, greenery: 2, commercialMix: 5, nightlife: 8, foodScene: 8, artsCulture: 8, historicCharacter: 5, trendiness: 9, safety: 7, touristy: 4 },
+    priceLevel: 2,
+    tags: ['bohemian', 'street art', 'ex-industrial lofts', 'young artists'],
+    knownFor: ['Street art murals', 'Converted workshop bars', 'Levinsky Market spice shops'],
+    description: "Tel Aviv's grungy-turned-bohemian ex-industrial quarter — street art, converted workshops, and the city's edgiest bar scene.",
+  },
+  {
+    id: 'tlv-nevetzedek', name: 'Neve Tzedek', city: 'Tel Aviv', country: 'Israel', continent: 'Middle East',
+    scores: { density: 5, affluence: 9, diversity: 3, walkability: 9, greenery: 4, commercialMix: 6, nightlife: 5, foodScene: 8, artsCulture: 8, historicCharacter: 8, trendiness: 7, safety: 9, touristy: 7 },
+    priceLevel: 4,
+    tags: ['historic gentrified quarter', 'boutique shopping', 'artist studios turned galleries', 'romantic streets'],
+    knownFor: ['Suzanne Dellal arts center', 'Boutique fashion studios', 'Restored 1900s houses'],
+    description: "Tel Aviv's oldest neighborhood, gentrified from run-down to romantic — boutique studios and restored century-old houses.",
+  },
+  {
+    id: 'tlv-ramataviv', name: 'Ramat Aviv', city: 'Tel Aviv', country: 'Israel', continent: 'Middle East',
+    scores: { density: 5, affluence: 9, diversity: 3, walkability: 6, greenery: 7, commercialMix: 4, nightlife: 2, foodScene: 5, artsCulture: 4, historicCharacter: 3, trendiness: 2, safety: 9, touristy: 2 },
+    priceLevel: 5,
+    tags: ['old money', 'university-adjacent', 'quiet suburban feel', 'family residential'],
+    knownFor: ['Tel Aviv University', 'Leafy family homes', 'Upscale shopping mall'],
+    description: "Tel Aviv's quiet, affluent university-adjacent suburb — leafy streets and family homes far from the beach-city buzz.",
+  },
+
+  // ---------------- CAIRO, EGYPT ----------------
+  {
+    id: 'cai-zamalek', name: 'Zamalek', city: 'Cairo', country: 'Egypt', continent: 'Africa',
+    scores: { density: 6, affluence: 8, diversity: 7, walkability: 7, greenery: 6, commercialMix: 6, nightlife: 6, foodScene: 7, artsCulture: 8, historicCharacter: 8, trendiness: 6, safety: 8, touristy: 6 },
+    priceLevel: 4,
+    tags: ['Nile island', 'embassies & expats', 'art galleries', 'colonial architecture'],
+    knownFor: ['Cairo Opera House', 'Nile-side cafés', 'Embassy row'],
+    description: "Cairo's leafy Nile-island district — embassies, art galleries, and colonial-era villas favored by expats and the elite.",
+  },
+  {
+    id: 'cai-downtown', name: 'Downtown Cairo', city: 'Cairo', country: 'Egypt', continent: 'Africa',
+    scores: { density: 9, affluence: 4, diversity: 6, walkability: 8, greenery: 1, commercialMix: 8, nightlife: 6, foodScene: 7, artsCulture: 9, historicCharacter: 9, trendiness: 7, safety: 6, touristy: 7 },
+    priceLevel: 2,
+    tags: ['Belle Époque architecture', 'revolutionary history', 'artist squats', 'street markets'],
+    knownFor: ['Tahrir Square', 'Belle Époque buildings', 'Independent art spaces'],
+    description: "Cairo's faded-grand European-built core, site of the 2011 revolution — crumbling Belle Époque facades now home to indie art spaces.",
+  },
+  {
+    id: 'cai-maadi', name: 'Maadi', city: 'Cairo', country: 'Egypt', continent: 'Africa',
+    scores: { density: 5, affluence: 8, diversity: 7, walkability: 7, greenery: 7, commercialMix: 5, nightlife: 3, foodScene: 6, artsCulture: 4, historicCharacter: 5, trendiness: 4, safety: 8, touristy: 3 },
+    priceLevel: 4,
+    tags: ['expat family suburb', 'tree-lined streets', 'international schools', 'quiet residential'],
+    knownFor: ['Tree-lined garden-city streets', 'International schools', 'Nile Corniche'],
+    description: "Cairo's leafy, planned garden suburb — a favorite of international expat families for its quiet, tree-lined streets.",
+  },
+
+  // ---------------- MARRAKECH, MOROCCO ----------------
+  {
+    id: 'rak-medina', name: 'Medina', city: 'Marrakech', country: 'Morocco', continent: 'Africa',
+    scores: { density: 9, affluence: 4, diversity: 5, walkability: 9, greenery: 2, commercialMix: 8, nightlife: 5, foodScene: 9, artsCulture: 9, historicCharacter: 10, trendiness: 6, safety: 6, touristy: 10 },
+    priceLevel: 2,
+    tags: ['walled old city', 'souk culture', 'riad guesthouses', 'UNESCO heritage'],
+    knownFor: ['Jemaa el-Fnaa square', 'Labyrinthine souks', 'Riad courtyard houses'],
+    description: 'A walled medieval old city of maze-like souks, riad courtyard houses, and a famous night market square that never quiets down.',
+  },
+  {
+    id: 'rak-gueliz', name: 'Gueliz', city: 'Marrakech', country: 'Morocco', continent: 'Africa',
+    scores: { density: 6, affluence: 7, diversity: 5, walkability: 7, greenery: 5, commercialMix: 7, nightlife: 6, foodScene: 7, artsCulture: 6, historicCharacter: 5, trendiness: 7, safety: 8, touristy: 6 },
+    priceLevel: 3,
+    tags: ['French colonial new town', 'modern boutiques', 'expat cafés', 'art deco'],
+    knownFor: ['Art Deco colonial buildings', 'Modern boutiques', 'Wine bars & cafés'],
+    description: "Marrakech's French-built 'new town' — Art Deco buildings, modern boutiques, and a more European café-and-wine-bar pace.",
+  },
+  {
+    id: 'rak-palmeraie', name: 'Palmeraie', city: 'Marrakech', country: 'Morocco', continent: 'Africa',
+    scores: { density: 2, affluence: 9, diversity: 5, walkability: 2, greenery: 8, commercialMix: 2, nightlife: 2, foodScene: 5, artsCulture: 3, historicCharacter: 3, trendiness: 3, safety: 9, touristy: 6 },
+    priceLevel: 5,
+    tags: ['private villa resorts', 'palm oasis', 'golf courses', 'quiet luxury'],
+    knownFor: ['Palm-grove villa estates', 'Luxury resort hotels', 'Golf courses'],
+    description: 'A sprawling palm-grove oasis of private villas and luxury resorts on the desert edge of the city, built for quiet exclusivity.',
+  },
+
+  // ---------------- CAPE TOWN, SOUTH AFRICA ----------------
+  {
+    id: 'cpt-woodstock', name: 'Woodstock', city: 'Cape Town', country: 'South Africa', continent: 'Africa',
+    scores: { density: 6, affluence: 5, diversity: 8, walkability: 7, greenery: 3, commercialMix: 6, nightlife: 6, foodScene: 8, artsCulture: 9, historicCharacter: 6, trendiness: 9, safety: 6, touristy: 5 },
+    priceLevel: 3,
+    tags: ['converted factories', 'street art', 'design markets', 'gentrifying working-class'],
+    knownFor: ['Old Biscuit Mill food market', 'Street art alleys', 'Design studios in old factories'],
+    description: "Cape Town's former industrial district turned design-and-food-market hub, layered over a mixed-race working-class history.",
+  },
+  {
+    id: 'cpt-bokaap', name: 'Bo-Kaap', city: 'Cape Town', country: 'South Africa', continent: 'Africa',
+    scores: { density: 6, affluence: 5, diversity: 5, walkability: 8, greenery: 3, commercialMix: 3, nightlife: 3, foodScene: 7, artsCulture: 8, historicCharacter: 10, trendiness: 6, safety: 6, touristy: 9 },
+    priceLevel: 3,
+    tags: ['historic Cape Malay quarter', 'brightly colored houses', 'mosque district', 'Instagram landmark'],
+    knownFor: ['Rainbow-colored houses', 'Cape Malay cuisine', 'Auwal Mosque'],
+    description: "Cape Town's brightly painted Cape Malay quarter — a historic Muslim community and one of the city's most photographed streets.",
+  },
+  {
+    id: 'cpt-campsbay', name: 'Camps Bay', city: 'Cape Town', country: 'South Africa', continent: 'Africa',
+    scores: { density: 4, affluence: 10, diversity: 4, walkability: 5, greenery: 5, commercialMix: 4, nightlife: 6, foodScene: 7, artsCulture: 3, historicCharacter: 3, trendiness: 5, safety: 8, touristy: 9 },
+    priceLevel: 5,
+    tags: ['beachfront luxury', 'mountain-backed villas', 'palm-lined promenade', 'sunset bars'],
+    knownFor: ['Camps Bay Beach', 'Twelve Apostles mountain backdrop', 'Palm-lined restaurant strip'],
+    description: 'A palm-lined luxury beach suburb backed by dramatic mountains — Cape Town\'s most glamorous and expensive coastal address.',
+  },
+
+  // ---------------- SYDNEY, AUSTRALIA ----------------
+  {
+    id: 'syd-newtown', name: 'Newtown', city: 'Sydney', country: 'Australia', continent: 'Oceania',
+    scores: { density: 7, affluence: 5, diversity: 6, walkability: 9, greenery: 3, commercialMix: 6, nightlife: 8, foodScene: 8, artsCulture: 9, historicCharacter: 6, trendiness: 8, safety: 7, touristy: 3 },
+    priceLevel: 3,
+    tags: ['bohemian/artsy', 'LGBTQ+ friendly', 'street art', 'student area', 'live music pubs'],
+    knownFor: ['King Street murals & indie shops', 'Live music pubs', 'University of Sydney nearby'],
+    description: "Sydney's bohemian, student-and-artist strip — street art, secondhand shops, live-music pubs, and a strong LGBTQ+ presence.",
+  },
+  {
+    id: 'syd-surryhills', name: 'Surry Hills', city: 'Sydney', country: 'Australia', continent: 'Oceania',
+    scores: { density: 7, affluence: 7, diversity: 5, walkability: 9, greenery: 3, commercialMix: 6, nightlife: 8, foodScene: 9, artsCulture: 7, historicCharacter: 6, trendiness: 9, safety: 8, touristy: 4 },
+    priceLevel: 4,
+    tags: ['gentrified working-class', 'foodie destination', 'design studios', 'terrace houses'],
+    knownFor: ['Award-winning restaurants', 'Victorian terrace houses', 'Independent coffee roasters'],
+    description: 'A gentrified Victorian terrace-house district that became inner Sydney\'s top foodie destination and design-studio hub.',
+  },
+  {
+    id: 'syd-mosman', name: 'Mosman', city: 'Sydney', country: 'Australia', continent: 'Oceania',
+    scores: { density: 4, affluence: 9, diversity: 3, walkability: 5, greenery: 7, commercialMix: 3, nightlife: 2, foodScene: 6, artsCulture: 3, historicCharacter: 5, trendiness: 3, safety: 9, touristy: 3 },
+    priceLevel: 5,
+    tags: ['old money', 'harborside mansions', 'quiet family suburb', 'private schools'],
+    knownFor: ['Harborside mansions', 'Taronga Zoo nearby', 'Private schools'],
+    description: "Sydney's leafy, harborside old-money suburb — quiet family mansions and private schools across the bridge from downtown.",
+  },
+
+  // ---------------- MELBOURNE, AUSTRALIA ----------------
+  {
+    id: 'mel-fitzroy', name: 'Fitzroy', city: 'Melbourne', country: 'Australia', continent: 'Oceania',
+    scores: { density: 7, affluence: 6, diversity: 5, walkability: 9, greenery: 4, commercialMix: 6, nightlife: 8, foodScene: 9, artsCulture: 9, historicCharacter: 7, trendiness: 9, safety: 7, touristy: 4 },
+    priceLevel: 3,
+    tags: ['bohemian', 'street art capital', 'indie coffee culture', 'terrace houses'],
+    knownFor: ['Brunswick Street laneway art', 'Third-wave coffee roasters', 'Vintage & indie boutiques'],
+    description: "Melbourne's original bohemian quarter — the country's densest concentration of street art, indie coffee, and terrace-house charm.",
+  },
+  {
+    id: 'mel-stkilda', name: 'St Kilda', city: 'Melbourne', country: 'Australia', continent: 'Oceania',
+    scores: { density: 7, affluence: 6, diversity: 5, walkability: 8, greenery: 4, commercialMix: 6, nightlife: 8, foodScene: 7, artsCulture: 7, historicCharacter: 7, trendiness: 6, safety: 6, touristy: 7 },
+    priceLevel: 3,
+    tags: ['beachfront nightlife', 'red-light history', 'live music venues', 'backpacker-popular'],
+    knownFor: ['Luna Park amusement park', 'St Kilda Beach', 'Live music venues'],
+    description: "Melbourne's seaside entertainment strip — an amusement park, beach promenade, and a nightlife scene with a gritty, artsy edge.",
+  },
+  {
+    id: 'mel-toorak', name: 'Toorak', city: 'Melbourne', country: 'Australia', continent: 'Oceania',
+    scores: { density: 3, affluence: 10, diversity: 3, walkability: 5, greenery: 7, commercialMix: 3, nightlife: 2, foodScene: 6, artsCulture: 3, historicCharacter: 6, trendiness: 2, safety: 9, touristy: 2 },
+    priceLevel: 5,
+    tags: ['old money', 'mansion district', 'private schools', 'quiet elegance'],
+    knownFor: ['Australia\'s most expensive real estate', 'Private schools', 'Boutique Toorak Village'],
+    description: "Melbourne's wealthiest suburb — grand mansions, private schools, and consistently the country's most expensive real estate.",
+  },
+
+  // ---------------- TORONTO, CANADA ----------------
+  {
+    id: 'tor-kensington', name: 'Kensington Market', city: 'Toronto', country: 'Canada', continent: 'North America',
+    scores: { density: 7, affluence: 4, diversity: 9, walkability: 9, greenery: 3, commercialMix: 6, nightlife: 6, foodScene: 8, artsCulture: 9, historicCharacter: 8, trendiness: 8, safety: 6, touristy: 5 },
+    priceLevel: 2,
+    tags: ['multicultural market', 'immigrant waves layered', 'vintage shops', 'bohemian street art'],
+    knownFor: ['Multiethnic food stalls', 'Vintage clothing shops', 'Car-free Pedestrian Sundays'],
+    description: "Toronto's historic immigrant-market district — layers of Jewish, Portuguese, Caribbean, and Asian communities in a bohemian street grid.",
+  },
+  {
+    id: 'tor-queenwest', name: 'West Queen West', city: 'Toronto', country: 'Canada', continent: 'North America',
+    scores: { density: 7, affluence: 7, diversity: 5, walkability: 9, greenery: 3, commercialMix: 6, nightlife: 8, foodScene: 8, artsCulture: 9, historicCharacter: 6, trendiness: 9, safety: 7, touristy: 4 },
+    priceLevel: 4,
+    tags: ['hipster art district', 'gallery row', 'converted factories', 'design boutiques'],
+    knownFor: ['Contemporary art galleries', 'Independent design shops', 'Trendy cocktail bars'],
+    description: "Named one of the world's coolest streets — a gallery-and-boutique strip built from converted factories and warehouses.",
+  },
+  {
+    id: 'tor-foresthill', name: 'Forest Hill', city: 'Toronto', country: 'Canada', continent: 'North America',
+    scores: { density: 3, affluence: 10, diversity: 4, walkability: 5, greenery: 8, commercialMix: 2, nightlife: 1, foodScene: 4, artsCulture: 3, historicCharacter: 6, trendiness: 2, safety: 9, touristy: 1 },
+    priceLevel: 5,
+    tags: ['old money', 'private schools', 'ravine mansions', 'quiet residential'],
+    knownFor: ['Ravine-side mansions', 'Elite private schools', 'Village shopping strip'],
+    description: "Toronto's storied old-money enclave — ravine-backed mansions and elite private schools in a quiet, leafy setting.",
+  },
+
+  // ---------------- MEXICO CITY, MEXICO ----------------
+  {
+    id: 'cdmx-romanorte', name: 'Roma Norte', city: 'Mexico City', country: 'Mexico', continent: 'North America',
+    scores: { density: 7, affluence: 7, diversity: 5, walkability: 9, greenery: 5, commercialMix: 6, nightlife: 9, foodScene: 9, artsCulture: 9, historicCharacter: 8, trendiness: 10, safety: 7, touristy: 7 },
+    priceLevel: 3,
+    tags: ['hipster', 'Art Nouveau architecture', 'expat magnet', 'gallery & café scene', 'gentrifying fast'],
+    knownFor: ['Art Nouveau mansions', 'Specialty coffee & natural wine bars', 'Contemporary art galleries'],
+    description: "Mexico City's fastest-gentrifying district — Art Nouveau mansions turned into galleries, wine bars, and a huge digital-nomad expat scene.",
+  },
+  {
+    id: 'cdmx-condesa', name: 'Condesa', city: 'Mexico City', country: 'Mexico', continent: 'North America',
+    scores: { density: 6, affluence: 8, diversity: 5, walkability: 9, greenery: 7, commercialMix: 5, nightlife: 8, foodScene: 9, artsCulture: 8, historicCharacter: 7, trendiness: 8, safety: 8, touristy: 6 },
+    priceLevel: 4,
+    tags: ['Art Deco architecture', 'leafy parks', 'dog-friendly cafés', 'expat-popular'],
+    knownFor: ['Art Deco buildings', 'Parque México', 'Sidewalk café culture'],
+    description: 'A leafy, dog-friendly Art Deco district built around two circular parks — Mexico City\'s answer to a European café quarter.',
+  },
+  {
+    id: 'cdmx-polanco', name: 'Polanco', city: 'Mexico City', country: 'Mexico', continent: 'North America',
+    scores: { density: 6, affluence: 10, diversity: 4, walkability: 7, greenery: 6, commercialMix: 8, nightlife: 5, foodScene: 9, artsCulture: 6, historicCharacter: 5, trendiness: 4, safety: 9, touristy: 7 },
+    priceLevel: 5,
+    tags: ['old & new money', 'luxury shopping', 'fine dining', 'corporate towers'],
+    knownFor: ['Avenida Presidente Masaryk luxury shopping', 'World-class fine dining', 'Museo Soumaya'],
+    description: "Mexico City's wealthiest district — luxury boutiques, world-renowned fine dining, and the city's biggest corporate towers.",
+  },
+
+  // ---------------- BUENOS AIRES, ARGENTINA ----------------
+  {
+    id: 'bue-palermo', name: 'Palermo', city: 'Buenos Aires', country: 'Argentina', continent: 'South America',
+    scores: { density: 6, affluence: 7, diversity: 4, walkability: 9, greenery: 6, commercialMix: 6, nightlife: 9, foodScene: 9, artsCulture: 8, historicCharacter: 6, trendiness: 9, safety: 7, touristy: 6 },
+    priceLevel: 3,
+    tags: ['hipster (Palermo Soho)', 'design boutiques', 'street art', 'parrilla & wine bars'],
+    knownFor: ['Palermo Soho boutiques', 'Street art murals', 'Parrilla steakhouses'],
+    description: "Buenos Aires's trendiest quarter — cobblestone streets of design boutiques, street art, and the city's best steakhouses and bars.",
+  },
+  {
+    id: 'bue-santelmo', name: 'San Telmo', city: 'Buenos Aires', country: 'Argentina', continent: 'South America',
+    scores: { density: 7, affluence: 4, diversity: 4, walkability: 9, greenery: 3, commercialMix: 5, nightlife: 7, foodScene: 7, artsCulture: 9, historicCharacter: 10, trendiness: 6, safety: 6, touristy: 8 },
+    priceLevel: 2,
+    tags: ['colonial old town', 'tango culture', 'antique markets', 'cobblestone streets'],
+    knownFor: ['Sunday antiques fair', 'Tango shows & milongas', 'Colonial architecture'],
+    description: "Buenos Aires's colonial birthplace and tango heartland — cobblestones, antique markets, and dance halls where the genre began.",
+  },
+  {
+    id: 'bue-recoleta', name: 'Recoleta', city: 'Buenos Aires', country: 'Argentina', continent: 'South America',
+    scores: { density: 6, affluence: 10, diversity: 3, walkability: 8, greenery: 6, commercialMix: 6, nightlife: 4, foodScene: 7, artsCulture: 7, historicCharacter: 9, trendiness: 3, safety: 9, touristy: 8 },
+    priceLevel: 5,
+    tags: ['old money', 'Parisian-style architecture', 'famous cemetery', 'embassies'],
+    knownFor: ['Recoleta Cemetery (Evita\'s tomb)', 'Parisian-style mansions', 'Fine art museums'],
+    description: "Buenos Aires's grandest district — Parisian-style mansions, embassies, and a famous cemetery holding the city's old elite.",
+  },
+
+  // ---------------- RIO DE JANEIRO, BRAZIL ----------------
+  {
+    id: 'rio-lapa', name: 'Lapa', city: 'Rio de Janeiro', country: 'Brazil', continent: 'South America',
+    scores: { density: 7, affluence: 3, diversity: 5, walkability: 8, greenery: 3, commercialMix: 5, nightlife: 10, foodScene: 6, artsCulture: 9, historicCharacter: 9, trendiness: 6, safety: 5, touristy: 7 },
+    priceLevel: 2,
+    tags: ['samba nightlife', 'historic arches', 'bohemian street parties', 'live music'],
+    knownFor: ['Lapa Arches', 'Samba clubs', 'Selarón Steps'],
+    description: "Rio's legendary nightlife district — samba clubs beneath colonial-era aqueduct arches, and the mosaic-tiled Selarón Steps.",
+  },
+  {
+    id: 'rio-ipanema', name: 'Ipanema', city: 'Rio de Janeiro', country: 'Brazil', continent: 'South America',
+    scores: { density: 7, affluence: 9, diversity: 3, walkability: 9, greenery: 4, commercialMix: 6, nightlife: 6, foodScene: 8, artsCulture: 6, historicCharacter: 5, trendiness: 6, safety: 7, touristy: 9 },
+    priceLevel: 5,
+    tags: ['beachfront glamour', 'boutique shopping', 'old money', 'famous beach culture'],
+    knownFor: ['Ipanema Beach', 'Boutique fashion shopping', 'Sunset at Arpoador'],
+    description: "Rio's glamorous beachfront district — designer boutiques, old-money apartments, and the postcard beach that inspired a bossa nova classic.",
+  },
+  {
+    id: 'rio-santateresa', name: 'Santa Teresa', city: 'Rio de Janeiro', country: 'Brazil', continent: 'South America',
+    scores: { density: 5, affluence: 6, diversity: 4, walkability: 6, greenery: 7, commercialMix: 4, nightlife: 5, foodScene: 7, artsCulture: 9, historicCharacter: 9, trendiness: 7, safety: 5, touristy: 6 },
+    priceLevel: 3,
+    tags: ['hilltop bohemian', 'artist studios', 'colonial mansions', 'tram-served'],
+    knownFor: ['Historic yellow tram (bonde)', 'Artist studios & galleries', 'Colonial mansions'],
+    description: 'A hilltop bohemian quarter of artist studios in crumbling colonial mansions, reached by a century-old yellow tram.',
+  },
+
+  // ---------------- LOS ANGELES, USA ----------------
+  {
+    id: 'la-silverlake', name: 'Silver Lake', city: 'Los Angeles', country: 'USA', continent: 'North America',
+    scores: { density: 6, affluence: 7, diversity: 5, walkability: 6, greenery: 5, commercialMix: 5, nightlife: 7, foodScene: 8, artsCulture: 9, historicCharacter: 5, trendiness: 9, safety: 7, touristy: 3 },
+    priceLevel: 4,
+    tags: ['hipster', 'indie music scene', 'design-forward', 'reservoir hiking'],
+    knownFor: ['Sunset Junction shops', 'Indie music venues', 'Silver Lake Reservoir'],
+    description: "LA's hipster hillside enclave — indie musicians, design studios, and a reservoir loop that doubles as a social scene.",
+  },
+  {
+    id: 'la-venice', name: 'Venice', city: 'Los Angeles', country: 'USA', continent: 'North America',
+    scores: { density: 6, affluence: 8, diversity: 5, walkability: 7, greenery: 3, commercialMix: 6, nightlife: 6, foodScene: 8, artsCulture: 9, historicCharacter: 6, trendiness: 9, safety: 6, touristy: 9 },
+    priceLevel: 4,
+    tags: ['bohemian beach town', 'street performers', 'tech "Silicon Beach"', 'canals'],
+    knownFor: ['Venice Beach Boardwalk', 'Abbot Kinney boutique strip', 'Historic canals'],
+    description: "LA's bohemian beach quarter — boardwalk street performers, boutique-lined Abbot Kinney, and a growing tech-startup presence.",
+  },
+  {
+    id: 'la-beverlyhills', name: 'Beverly Hills', city: 'Los Angeles', country: 'USA', continent: 'North America',
+    scores: { density: 4, affluence: 10, diversity: 3, walkability: 5, greenery: 6, commercialMix: 5, nightlife: 4, foodScene: 8, artsCulture: 4, historicCharacter: 5, trendiness: 3, safety: 9, touristy: 8 },
+    priceLevel: 5,
+    tags: ['old & new money', 'celebrity mansions', 'luxury shopping', 'palm-lined streets'],
+    knownFor: ['Rodeo Drive', 'Celebrity mansion tours', 'The Beverly Hills Hotel'],
+    description: "The archetypal Hollywood wealth district — palm-lined mansion streets and Rodeo Drive's designer flagship stores.",
+  },
+
+  // ---------------- SAN FRANCISCO, USA ----------------
+  {
+    id: 'sf-mission', name: 'Mission District', city: 'San Francisco', country: 'USA', continent: 'North America',
+    scores: { density: 8, affluence: 6, diversity: 8, walkability: 9, greenery: 4, commercialMix: 6, nightlife: 8, foodScene: 9, artsCulture: 9, historicCharacter: 7, trendiness: 8, safety: 6, touristy: 5 },
+    priceLevel: 3,
+    tags: ['historic Latino enclave', 'street murals', 'tech gentrification', 'taquerias'],
+    knownFor: ['Balmy Alley murals', 'Mission-style burritos', 'Dolores Park'],
+    description: 'A historically Latino, mural-covered district now under heavy tech-driven gentrification pressure, with legendary taquerias holding on.',
+  },
+  {
+    id: 'sf-haight', name: 'Haight-Ashbury', city: 'San Francisco', country: 'USA', continent: 'North America',
+    scores: { density: 6, affluence: 6, diversity: 4, walkability: 8, greenery: 6, commercialMix: 6, nightlife: 5, foodScene: 6, artsCulture: 9, historicCharacter: 9, trendiness: 5, safety: 5, touristy: 8 },
+    priceLevel: 3,
+    tags: ['1960s counterculture birthplace', 'vintage shops', 'Victorian houses', 'bohemian legacy'],
+    knownFor: ['Summer of Love history', 'Painted Victorian houses', 'Vintage & record shops'],
+    description: 'The birthplace of the 1960s counterculture movement — vintage shops and painted Victorians still trading on hippie legacy.',
+  },
+  {
+    id: 'sf-pacificheights', name: 'Pacific Heights', city: 'San Francisco', country: 'USA', continent: 'North America',
+    scores: { density: 5, affluence: 10, diversity: 3, walkability: 7, greenery: 5, commercialMix: 3, nightlife: 2, foodScene: 6, artsCulture: 4, historicCharacter: 8, trendiness: 2, safety: 9, touristy: 4 },
+    priceLevel: 5,
+    tags: ['old money', 'Victorian mansions', 'bay views', 'quiet elegance'],
+    knownFor: ['Victorian & Edwardian mansions', 'Bay & Golden Gate views', 'Billionaires\' Row'],
+    description: "San Francisco's grandest old-money hill — Victorian mansions with sweeping bay views, nicknamed 'Billionaires' Row.'",
+  },
+
+  // ---------------- CHICAGO, USA ----------------
+  {
+    id: 'chi-wickerpark', name: 'Wicker Park', city: 'Chicago', country: 'USA', continent: 'North America',
+    scores: { density: 7, affluence: 7, diversity: 5, walkability: 9, greenery: 4, commercialMix: 6, nightlife: 8, foodScene: 8, artsCulture: 8, historicCharacter: 6, trendiness: 9, safety: 7, touristy: 3 },
+    priceLevel: 3,
+    tags: ['hipster', 'indie music history', 'vintage boutiques', 'gentrified Polish enclave'],
+    knownFor: ['Indie rock club history', 'Vintage clothing shops', 'Milwaukee Ave nightlife strip'],
+    description: 'A former Polish working-class enclave turned indie-rock hub — vintage boutiques and a dense bar-and-venue strip.',
+  },
+  {
+    id: 'chi-bronzeville', name: 'Bronzeville', city: 'Chicago', country: 'USA', continent: 'North America',
+    scores: { density: 6, affluence: 4, diversity: 4, walkability: 7, greenery: 4, commercialMix: 4, nightlife: 5, foodScene: 7, artsCulture: 9, historicCharacter: 9, trendiness: 6, safety: 6, touristy: 3 },
+    priceLevel: 2,
+    tags: ['historic Black cultural hub', 'jazz & blues legacy', 'Great Migration history', 'reviving'],
+    knownFor: ['Great Migration history', 'Historic jazz & blues clubs', 'Greystone architecture'],
+    description: "Chicago's historic Black cultural capital — birthplace of a jazz and blues scene born from the Great Migration, now revitalizing.",
+  },
+  {
+    id: 'chi-lincolnpark', name: 'Lincoln Park', city: 'Chicago', country: 'USA', continent: 'North America',
+    scores: { density: 6, affluence: 9, diversity: 3, walkability: 8, greenery: 8, commercialMix: 5, nightlife: 6, foodScene: 7, artsCulture: 5, historicCharacter: 6, trendiness: 4, safety: 9, touristy: 5 },
+    priceLevel: 5,
+    tags: ['old money', 'lakefront park', 'young families', 'brownstone rowhouses'],
+    knownFor: ['Lincoln Park & Zoo', 'Lakefront trail', 'Historic rowhouses'],
+    description: "Chicago's affluent lakefront district — a huge park and zoo anchor a neighborhood of young families and old brownstone money.",
+  },
+
+  // ---------------- MIAMI, USA ----------------
+  {
+    id: 'mia-wynwood', name: 'Wynwood', city: 'Miami', country: 'USA', continent: 'North America',
+    scores: { density: 6, affluence: 6, diversity: 5, walkability: 8, greenery: 2, commercialMix: 7, nightlife: 8, foodScene: 8, artsCulture: 10, historicCharacter: 4, trendiness: 10, safety: 7, touristy: 8 },
+    priceLevel: 3,
+    tags: ['street art mecca', 'converted warehouses', 'design district', 'rapid gentrification'],
+    knownFor: ['Wynwood Walls street art', 'Warehouse galleries', 'Craft breweries'],
+    description: 'A former warehouse district turned the street-art capital of the US — murals, galleries, and breweries packed into a few blocks.',
+  },
+  {
+    id: 'mia-littlehavana', name: 'Little Havana', city: 'Miami', country: 'USA', continent: 'North America',
+    scores: { density: 7, affluence: 4, diversity: 5, walkability: 8, greenery: 2, commercialMix: 6, nightlife: 6, foodScene: 8, artsCulture: 8, historicCharacter: 9, trendiness: 5, safety: 6, touristy: 8 },
+    priceLevel: 2,
+    tags: ['Cuban immigrant enclave', 'cigar shops', 'domino parks', 'live salsa music'],
+    knownFor: ['Calle Ocho', 'Domino Park', 'Cuban coffee windows'],
+    description: "Miami's historic Cuban exile community — cigar shops, domino games, and Calle Ocho's salsa-soundtracked street life.",
+  },
+  {
+    id: 'mia-coralgables', name: 'Coral Gables', city: 'Miami', country: 'USA', continent: 'North America',
+    scores: { density: 4, affluence: 9, diversity: 5, walkability: 6, greenery: 7, commercialMix: 5, nightlife: 3, foodScene: 7, artsCulture: 5, historicCharacter: 8, trendiness: 3, safety: 9, touristy: 4 },
+    priceLevel: 5,
+    tags: ['old money', 'Mediterranean Revival architecture', 'planned garden city', 'quiet elegance'],
+    knownFor: ['Mediterranean Revival mansions', 'Biltmore Hotel', 'Tree-canopied boulevards'],
+    description: "Miami's planned 'City Beautiful' — Mediterranean Revival mansions along tree-canopied boulevards, old money since the 1920s.",
+  },
+]
+
+export const CITIES = Array.from(new Set(NEIGHBORHOODS.map((n) => n.city))).sort()

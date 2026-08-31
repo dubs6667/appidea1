@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { NEIGHBORHOODS } from '../data/neighborhoods'
 import type { Neighborhood } from '../data/types'
 import NeighborhoodCard from '../components/NeighborhoodCard'
-import { continentEmoji } from '../utils/format'
+import { continentEmoji, normalizeSearch } from '../utils/format'
 
 interface Props {
   onOpenDetail: (n: Neighborhood) => void
@@ -15,15 +15,15 @@ export default function ExploreView({ onOpenDetail }: Props) {
   const [continent, setContinent] = useState<string>('All')
 
   const results = useMemo(() => {
-    const q = query.toLowerCase().trim()
+    const q = normalizeSearch(query.trim())
     return NEIGHBORHOODS.filter((n) => {
       if (continent !== 'All' && n.continent !== continent) return false
       if (!q) return true
       return (
-        n.name.toLowerCase().includes(q) ||
-        n.city.toLowerCase().includes(q) ||
-        n.country.toLowerCase().includes(q) ||
-        n.tags.some((t) => t.toLowerCase().includes(q))
+        normalizeSearch(n.name).includes(q) ||
+        normalizeSearch(n.city).includes(q) ||
+        normalizeSearch(n.country).includes(q) ||
+        n.tags.some((t) => normalizeSearch(t).includes(q))
       )
     })
   }, [query, continent])

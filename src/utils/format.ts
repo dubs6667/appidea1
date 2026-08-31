@@ -31,3 +31,10 @@ export function stringHue(input: string): number {
 export function neighborhoodLabel(n: Neighborhood): string {
   return `${n.name}, ${n.city}`
 }
+
+const DIACRITIC_MARKS = /[̀-ͯ]/g
+
+// Lowercases and strips diacritics so a plain-ASCII search like "bogota" matches "Bogotá".
+export function normalizeSearch(input: string): string {
+  return input.toLowerCase().normalize('NFD').replace(DIACRITIC_MARKS, '')
+}

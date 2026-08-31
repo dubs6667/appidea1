@@ -115,13 +115,6 @@ h1 {
   margin: 6px 0 0;
 }
 
-.finder__blank {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  padding: 2px 10px;
-  border-radius: 8px;
-}
-
 .finder__controls {
   display: flex;
   gap: 16px;

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Neighborhood } from '../data/types'
-import { neighborhoodLabel } from '../utils/format'
+import { neighborhoodLabel, normalizeSearch } from '../utils/format'
 
 interface Props {
   neighborhoods: Neighborhood[]
@@ -15,14 +15,14 @@ export default function NeighborhoodPicker({ neighborhoods, value, onChange, pla
 
   const results = useMemo(() => {
     if (!query.trim()) return neighborhoods.slice(0, 8)
-    const q = query.toLowerCase()
+    const q = normalizeSearch(query)
     return neighborhoods
       .filter(
         (n) =>
-          n.name.toLowerCase().includes(q) ||
-          n.city.toLowerCase().includes(q) ||
-          n.country.toLowerCase().includes(q) ||
-          n.tags.some((t) => t.toLowerCase().includes(q)),
+          normalizeSearch(n.name).includes(q) ||
+          normalizeSearch(n.city).includes(q) ||
+          normalizeSearch(n.country).includes(q) ||
+          n.tags.some((t) => normalizeSearch(t).includes(q)),
       )
       .slice(0, 8)
   }, [query, neighborhoods])

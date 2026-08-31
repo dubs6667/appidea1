@@ -35,11 +35,8 @@ export default function FinderView({ onOpenDetail }: Props) {
   return (
     <div className="finder">
       <div className="finder__intro">
-        <h1>
-          Find the <span className="finder__blank">"{source?.name ?? '…'}"</span> of{' '}
-          <span className="finder__blank">{targetCity === '__anywhere__' ? 'anywhere' : targetCity}</span>
-        </h1>
-        <p>Pick a neighborhood you know, pick a city you're visiting — we'll find its closest counterpart.</p>
+        <h1>Find your neighborhood's match</h1>
+        <p>Pick a neighborhood you know, pick a city you're visiting — we'll find its closest counterpart and explain why.</p>
       </div>
 
       <div className="finder__controls">
